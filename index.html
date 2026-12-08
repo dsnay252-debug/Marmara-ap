@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>موسوعة مرمرة — البكالوريا العلمي</title>
+<meta name="theme-color" content="#0f2942">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="موسوعة مرمرة">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob: https://wa.me; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<style>
+  :root {
+    --navy-dark: #07131f;
+    --navy: #0f2942;
+    --navy-mid: #163859;
+    --teal: #0d9488;
+    --teal-dark: #0f766e;
+    --teal-light: #14b8a6;
+    --teal-soft: #f0fdfa;
+    --gold: #c9a227;
+    --gold-soft: #fde68a;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #dbe4ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: "Cairo", "Tajawal", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.7;
+  }
+  body.dark-mode {
+    --bg: #07131f;
+    --card: #0f2236;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #1e3a5f;
+    --teal-soft: #0c2d33;
+  }
+
+  /* Hero Header */
+  .hero {
+    background: radial-gradient(circle at top left, #163d61 0%, var(--navy) 55%, var(--navy-dark) 100%);
+    color: #fff;
+    padding: 24px 16px 32px;
+    text-align: center;
+    border-bottom: 3px solid var(--gold);
+    position: relative;
+  }
+  .top-actions {
+    max-width: 1060px;
+    margin: 0 auto 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(201,162,39,0.6);
+    color: var(--gold-soft);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+  .btn-chip {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-chip:hover { background: rgba(255,255,255,0.18); }
+  .btn-chip.install {
+    background: var(--teal);
+    border-color: #5eead4;
+    display: none;
+  }
+  .btn-chip.install.show { display: inline-flex; }
+
+  .hero h1 {
+    font-size: clamp(1.35rem, 3.8vw, 1.95rem);
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+  .hero p {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    font-weight: 600;
+  }
+
+  .wrap {
+    max-width: 1060px;
+    width: 100%;
+    margin: -18px auto 0;
+    padding: 0 14px 40px;
+    position: relative;
+    z-index: 5;
+  }
+
+  /* Resume Card */
+  .resume-bar {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-right: 6px solid var(--gold);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 6px 20px rgba(7,19,31,0.08);
+  }
+  .resume-info strong { display: block; color: var(--navy); font-size: 0.98rem; }
+  body.dark-mode .resume-info strong { color: var(--gold-soft); }
+  .resume-info span { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
+  .resume-go {
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    color: #fff;
+    text-decoration: none;
+    padding: 9px 18px;
+    border-radius: 11px;
+    font-weight: 800;
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+
+  /* Quick Filter Bar */
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-pill {
+    background: var(--card);
+    color: var(--navy);
+    border: 1.5px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  body.dark-mode .filter-pill { color: #e2e8f0; }
+  .filter-pill.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  body.dark-mode .filter-pill.active {
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+
+  /* Subjects Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 13px;
+  }
+  .subj-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    box-shadow: 0 3px 12px rgba(15,41,66,0.05);
+  }
+  .subj-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--teal);
+    box-shadow: 0 10px 24px rgba(13,148,136,0.14);
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .icon-box {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--teal-soft); border: 1px solid #99f6e4;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.35rem;
+  }
+  .badge-pts {
+    background: rgba(201,162,39,0.15);
+    color: #92400e;
+    border: 1px solid rgba(201,162,39,0.45);
+    padding: 2px 9px; border-radius: 999px;
+    font-size: 0.74rem; font-weight: 800;
+  }
+  body.dark-mode .badge-pts { color: var(--gold-soft); }
+  .subj-card h2 { font-size: 1.05rem; font-weight: 900; color: var(--navy); margin-bottom: 2px; }
+  body.dark-mode .subj-card h2 { color: #fff; }
+  .subj-card p { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+  .card-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 8px; border-top: 1px dashed var(--border);
+    font-size: 0.78rem; font-weight: 800; color: var(--teal-dark);
+  }
+  body.dark-mode .card-foot { color: #5eead4; }
+
+  .footer-note {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="top-actions">
+    <span class="brand-pill">مؤسسة مرمرة التعليمية • مارع</span>
+    <div style="display:flex;gap:6px;">
+      <button class="btn-chip install" id="install-btn" onclick="installApp()">⬇️ تثبيت التطبيق</button>
+      <button class="btn-chip" onclick="toggleDark()">🌙 مظهر ليلي</button>
+    </div>
+  </div>
+  <h1>موسوعة مرمرة — البكالوريا العلمي</h1>
+  <p>منصة مراجعة سريعة ومنظّمة لجميع مواد الشهادة الثانوية العلمية — تعمل حتى بدون إنترنت</p>
+</header>
+
+<main class="wrap">
+  <section class="resume-bar" id="resume-box">
+    <div class="resume-info">
+      <strong id="resume-title">ابدأ مراجعتك اليومية بسهولة</strong>
+      <span id="resume-sub">اختر المادة للانتقال مباشرة إلى الفهرس والبطاقات والاختبارات والدورات</span>
+    </div>
+    <a href="math.html" class="resume-go" id="resume-link">متابعة الدراسة ←</a>
+  </section>
+
+  <div class="filter-row">
+    <button class="filter-pill active" data-cat="all" onclick="setFilter('all', this)">الكل (8 مواد)</button>
+    <button class="filter-pill" data-cat="stem" onclick="setFilter('stem', this)">العلوم والرياضيات</button>
+    <button class="filter-pill" data-cat="lang" onclick="setFilter('lang', this)">اللغات</button>
+    <button class="filter-pill" data-cat="isl" onclick="setFilter('isl', this)">التربية الإسلامية</button>
+  </div>
+
+  <section class="grid" id="subjects-grid"></section>
+
+  <div class="footer-note">مؤسسة مرمرة التعليمية — مارع مقابل حديقة الخطيب</div>
+</main>
+
+<script>
+const SUBJECTS = [
+  { href: "math.html", icon: "📐", title: "الرياضيات", pts: "600 درجة", desc: "تحليل، أشعة، احتمالات، وبنك الدورات", cat: "stem" },
+  { href: "physics.html", icon: "⚛️", title: "الفيزياء", pts: "400 درجة", desc: "ميكانيك، كهرباء ومغناطيسية، نووية، وأتمتة", cat: "stem" },
+  { href: "chemistry.html", icon: "🧪", title: "الكيمياء", pts: "200 درجة", desc: "سرعة التفاعل، توازن، حموض وأسس، عضوية", cat: "stem" },
+  { href: "biology.html", icon: "🧬", title: "علم الأحياء", pts: "300 درجة", desc: "عصبي وهرموني، تكاثر، وراثة، ورسوم تفاعلية", cat: "stem" },
+  { href: "arabic.html", icon: "✍️", title: "اللغة العربية", pts: "400 درجة", desc: "نصوص، قواعد، بلاغة، عروض، وتعبير", cat: "lang" },
+  { href: "english.html", icon: "📘", title: "اللغة الإنجليزية", pts: "400 درجة", desc: "مفردات، قواعد، قراءة، وكتابة موضوعات", cat: "lang" },
+  { href: "french.html", icon: "🇫🇷", title: "اللغة الفرنسية", pts: "300 درجة", desc: "نصوص، قواعد، محادثات، ومواضيع", cat: "lang" },
+  { href: "islamic.html", icon: "🕌", title: "التربية الإسلامية", pts: "200 درجة", desc: "تجويد واستحفاظ، أحاديث، فقه، سيرة، ودورات", cat: "isl" }
+];
+
+let curCat = "all";
+
+function setFilter(cat, el) {
+  curCat = cat;
+  document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+  if (el) el.classList.add("active");
+  renderGrid();
+}
+
+function renderGrid() {
+  const g = document.getElementById("subjects-grid");
+  const list = SUBJECTS.filter(s => curCat === "all" || s.cat === curCat);
+  g.innerHTML = list.map(s => `
+    <a href="${s.href}" class="subj-card" onclick="saveLast('${s.href}','${s.title}')">
+      <div>
+        <div class="card-top">
+          <div class="icon-box">${s.icon}</div>
+          <span class="badge-pts">${s.pts}</span>
+        </div>
+        <h2 style="margin-top:10px;">${s.title}</h2>
+        <p>${s.desc}</p>
+      </div>
+      <div class="card-foot">
+        <span>دخول المادة</span>
+        <span>←</span>
+      </div>
+    </a>
+  `).join("");
+}
+
+function saveLast(href, title) {
+  localStorage.setItem("marmara_last_subj", JSON.stringify({ href, title }));
+}
+
+function initResume() {
+  try {
+    const last = JSON.parse(localStorage.getItem("marmara_last_subj") || "null");
+    if (last && last.href && last.title) {
+      document.getElementById("resume-title").textContent = "متابعة آخر مادة فتحتها: " + last.title;
+      document.getElementById("resume-sub").textContent = "الانتقال المباشر إلى مكانك السابق في المادة";
+      document.getElementById("resume-link").href = last.href;
+      document.getElementById("resume-link").textContent = "متابعة " + last.title + " ←";
+    }
+  } catch(e) {}
+}
+
+function toggleDark() {
+  document.body.classList.toggle("dark-mode");
+  localStorage.setItem("marmara_dark_ui", document.body.classList.contains("dark-mode") ? "1" : "0");
+}
+
+if (localStorage.getItem("marmara_dark_ui") === "1") {
+  document.body.classList.add("dark-mode");
+}
+
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById("install-btn").classList.add("show");
+});
+
+function installApp() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.finally(() => {
+    deferredPrompt = null;
+    document.getElementById("install-btn").classList.remove("show");
+  });
+}
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+
+initResume();
+renderGrid();
+</script>
+</body>
+</html>

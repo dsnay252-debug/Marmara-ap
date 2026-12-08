@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوابة مرمرة الذهبية الشاملة – البكالوريا العلمي | مؤسسة مرمرة التعليمية</title>
+<style>
+  :root {
+    --navy: #0f2942; --navy-dark: #091a2b; --teal: #0d9488; --teal-dark: #0f766e;
+    --teal-soft: #f0fdfa; --gold: #c9a227; --gold-bg: #fefce8; --bg: #f1f5f9;
+    --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #dbe4ee;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+  header { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 58%, var(--teal-dark) 100%); color: #fff; padding: 24px 16px; text-align: center; border-bottom: 4px solid var(--gold); }
+  .badge { display: inline-block; background: rgba(201,162,39,0.2); border: 1px solid var(--gold); color: #fde68a; padding: 3px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; margin-bottom: 6px; }
+  header h1 { margin: 4px 0; font-size: 1.45rem; font-weight: 800; }
+  header p { margin: 4px auto 0; max-width: 780px; font-size: 0.9rem; color: #e2e8f0; }
+  .container { max-width: 1060px; margin: 18px auto; padding: 0 14px; }
+  .summary-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .stat-box { background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--teal); border-radius: 12px; padding: 12px 14px; }
+  .stat-box.gold { border-top-color: var(--gold); }
+  .stat-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+  .stat-val { font-size: 1.2rem; font-weight: 800; color: var(--navy); margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .subj-card { background: var(--card); border: 1.5px solid var(--border); border-right: 6px solid var(--teal); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+  .subj-card h2 { margin: 0 0 6px; font-size: 1.1rem; color: var(--navy); }
+  .subj-deg { display: inline-block; background: var(--gold-bg); color: #854d0e; border: 1px solid #fde047; padding: 1px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; margin-bottom: 8px; }
+  .subj-desc { margin: 0 0 12px; font-size: 0.86rem; color: var(--muted); }
+  .prog-row { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800; color: var(--teal-dark); margin-bottom: 4px; }
+  .track { height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+  .fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--gold)); width: 0%; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn { text-decoration: none; padding: 7px 14px; border-radius: 9px; font-weight: 800; font-size: 0.84rem; display: inline-block; cursor: pointer; border: none; font-family: inherit; }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { background: var(--teal-dark); }
+  .btn-sec { background: var(--bg); color: var(--navy); border: 1px solid var(--border); }
+  .audit-card { background: var(--card); border: 1px solid var(--border); border-right: 6px solid var(--gold); border-radius: 14px; padding: 16px; margin-top: 18px; }
+  .audit-card h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.05rem; }
+  .audit-card ul { margin: 0; padding-right: 18px; font-size: 0.88rem; }
+  .audit-card li { margin-bottom: 6px; }
+  footer { text-align: center; margin-top: 24px; padding: 12px; font-size: 0.8rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">مؤسسة مرمرة التعليمية – مدرسة مرمرة الخاصة (مارع – مقابل حديقة الخطيب)</div>
+  <h1>🎓 بوابة مرمرة الذهبية الشاملة – البكالوريا العلمي</h1>
+  <p>منصة مراجعة وتدريب متكاملة تعمل محلياً ودون إنترنت، تضم حزم المواد العلمية والأدبية واللغات والدورات الوزارية المعتمدة.</p>
+</header>
+
+<div class="container">
+  <div class="summary-strip">
+    <div class="stat-box">
+      <div class="stat-lbl">📦 عدد الحزم المدمجة للنشر</div>
+      <div class="stat-val" id="s-pkgs">5 حزم (8 مواد)</div>
+    </div>
+    <div class="stat-box gold">
+      <div class="stat-lbl">💾 الحجم الإجمالي للحزمة</div>
+      <div class="stat-val" id="s-size">~5.5 MB</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-lbl">📊 إجمالي نشاط الإنجاز المسجّل</div>
+      <div class="stat-val" id="s-act">0 عنصر محفوظ</div>
+    </div>
+    <div class="stat-box gold">
+      <div class="stat-lbl">🌐 الجاهزية للنشر</div>
+      <div class="stat-val">GitHub Pages / محلي</div>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+    <strong>📚 اختر حزمة المادة الدراسية للبدء:</strong>
+    <div style="display:flex;gap:6px;">
+      <button class="btn btn-sec" onclick="sendPortalWA()">📲 إرسال ملخص واتساب</button>
+      <button class="btn btn-sec" onclick="clearPortalData()">🗑️ مسح بيانات المتصفح</button>
+    </div>
+  </div>
+
+  <div class="grid" id="cards-grid"></div>
+
+  <div class="audit-card">
+    <h3>🔍 تقرير التحليل والتدقيق الفني للملفات قبل النشر</h3>
+    <ul>
+      <li><strong>توحيد أسماء الملفات للنشر:</strong> تم نسخ الملفات المرجعية الأحدث إلى مجلد نشر منظم بأسماء إنكليزية نظيفة (<code>bio-islamic.html</code>، <code>physics-chemistry.html</code>، <code>math-arabic.html</code>، <code>english.html</code>، <code>french.html</code>) لتجنب مشاكل ترميز الروابط العربية على بعض خوادم الاستضافة مثل GitHub Pages.</li>
+      <li><strong>حفظ التقدم المحلي (<code>localStorage</code>):</strong> تعتمد جميع الحزم على التخزين المحلي في المتصفح دون الحاجة لخادم خلفي أو اتصال دائم بالإنترنت، مما يجعلها سريعة ومناسبة للاستخدام اليومي.</li>
+      <li><strong>ملاحظات التدقيق والمطابقة:</strong> ملف الأحياء + التربية الإسلامية (<code>v4</code>) يغطي الوحدات الثلاث الرسمية للأحياء والوحدات السبع للتربية الإسلامية مع دورات حتى 2026؛ ويُوصى بمراجعة ملفات الفيزياء والكيمياء واللغات والرياضيات/العربي مع الكتاب المدرسي المعتمد لدى المدرسة للتأكد من تطابق التمارين والصياغات النهائية.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>مؤسسة مرمرة التعليمية – مدرسة مرمرة الخاصة • مارع مقابل حديقة الخطيب</footer>
+
+<script>
+const PACKAGES = [{"id": "bio_isl", "file": "bio-islamic.html", "orig_file": "موسوعة_مرمرة_الذهبية_علم_الأحياء_والتربية_الإسلامية_علمي_v4_شامل_دورة_2026.html", "name": "علم الأحياء + التربية الإسلامية", "icon": "🧬🕌", "deg": "300 د + 200 د", "desc": "12 درس أحياء (12 رسماً تفاعلياً + 14 دورة 2014–2021) + 7 وحدات إسلامية (دورات 2014–2026).", "size": 325157, "ls_keys": ["marmara_bio_isl_v1", "marmara_bio_isl_mast", "marmara_bio_v2", "marmara_bio_v2_mast"]}, {"id": "phy_chem", "file": "physics-chemistry.html", "orig_file": "موسوعة_مرمرة_الذهبية_فيزياء_وكيمياء_علمي_v14_جاهزة_للنشر.html", "name": "الفيزياء والكيمياء", "icon": "⚛️🧪", "deg": "600 د + 400 د", "desc": "27 وحدة/درساً شاملاً مع القوانين الذهبية، المسائل المحلولة، الدورات الرسمية، والأتمتة.", "size": 849353, "ls_keys": ["marmara_phy_chem_v11", "marmara_phy_chem_v12", "marmara_phy_chem_v14"]}, {"id": "math_ar", "file": "math-arabic.html", "orig_file": "مرجع_مرمرة_الشامل_رياضيات_وعربي_علمي_v40_سريع_ومضبوط.html", "name": "الرياضيات واللغة العربية", "icon": "📐📚", "deg": "600 د + 400 د", "desc": "مرجع شامل للتحليل والهندسة والأشعة والاحتمالات وقواعد وأدب ونصوص البكالوريا العلمي.", "size": 2663202, "ls_keys": ["marmara_math_ar_v40", "marmara_math_ar_v39"]}, {"id": "en", "file": "english.html", "orig_file": "مرجع_مرمرة_الشامل_انكليزي_علمي_النسخة_الذهبية_v4_كامل_الدورات.html", "name": "اللغة الإنكليزية (Emar 12)", "icon": "🇬🇧📘", "deg": "400 د", "desc": "12 وحدة من كتاب الطالب والأنشطة (Emar 12 العلمي) مع القواعد والمفردات والدورات الكاملة.", "size": 1407631, "ls_keys": ["marmara_en_v4"]}, {"id": "fr", "file": "french.html", "orig_file": "مرجع_مرمرة_الشامل_فرنسي_علمي_v3_مع_دورة_2023.html", "name": "اللغة الفرنسية (Imar 12)", "icon": "🇫🇷📗", "deg": "300 د", "desc": "تأسيس من الصفر + منهاج Imar 12 العلمي مع القواعد والنصوص ودورة 2023.", "size": 282090, "ls_keys": ["marmara_fr_v3"]}];
+
+function countSavedKeys(keys) {
+  let cnt = 0;
+  keys.forEach(k => {
+    try {
+      const raw = localStorage.getItem(k);
+      if (!raw) return;
+      const obj = JSON.parse(raw);
+      if (Array.isArray(obj)) cnt += obj.length;
+      else if (obj && typeof obj === "object") cnt += Object.keys(obj).length;
+    } catch(e) {}
+  });
+  return cnt;
+}
+
+function renderPortal() {
+  let totalBytes = 0, totalSaved = 0;
+  const grid = document.getElementById("cards-grid");
+  grid.innerHTML = PACKAGES.map(p => {
+    totalBytes += p.size;
+    const saved = countSavedKeys(p.ls_keys);
+    totalSaved += saved;
+    const pct = Math.min(100, saved > 0 ? Math.max(15, Math.min(100, saved * 2)) : 0);
+    const kb = (p.size / 1024).toFixed(0);
+    return `
+      <div class="subj-card">
+        <div>
+          <span class="subj-deg">${p.deg} • ${kb} KB</span>
+          <h2>${p.icon} ${p.name}</h2>
+          <p class="subj-desc">${p.desc}</p>
+        </div>
+        <div>
+          <div class="prog-row"><span>عناصر محفوظة محلياً</span><span>${saved}</span></div>
+          <div class="track"><div class="fill" style="width:${pct}%;"></div></div>
+          <div class="actions">
+            <a class="btn btn-primary" href="${p.file}">🚀 فتح الحزمة</a>
+            <button class="btn btn-sec" onclick="alert('الملف المصدر:\n${p.orig_file}\nالحجم: ${p.size.toLocaleString()} بايت')">ℹ️ التفاصيل</button>
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+
+  document.getElementById("s-size").textContent = (totalBytes / (1024 * 1024)).toFixed(2) + " MB";
+  document.getElementById("s-act").textContent = totalSaved + " عنصر محفوظ";
+}
+
+function sendPortalWA() {
+  let lines = ["🎓 ملخص بوابة مرمرة الذهبية – البكالوريا العلمي:"];
+  PACKAGES.forEach(p => {
+    lines.push(`• ${p.name}: ${countSavedKeys(p.ls_keys)} عنصر محفوظ`);
+  });
+  window.open("https://wa.me/?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+}
+
+function clearPortalData() {
+  if (!confirm("هل تريد مسح بيانات التقدم المحفوظة في هذا المتصفح لجميع الحزم؟")) return;
+  PACKAGES.forEach(p => p.ls_keys.forEach(k => localStorage.removeItem(k)));
+  renderPortal();
+}
+
+renderPortal();
+</script>
+</body>
+</html>
